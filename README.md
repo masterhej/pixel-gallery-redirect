@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Alex9001/pixel-gallery-redirect/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Alex9001/pixel-gallery-redirect/ci.yml?branch=main&amp;style=flat&amp;label=build" alt="Build status"></a>
-  <a href="https://github.com/Alex9001/pixel-gallery-redirect/releases/latest"><img src="https://img.shields.io/github/v/release/Alex9001/pixel-gallery-redirect?style=flat&amp;color=20d99a" alt="Latest release"></a>
-  <a href="https://github.com/Alex9001/pixel-gallery-redirect/releases"><img src="https://img.shields.io/github/downloads/Alex9001/pixel-gallery-redirect/total?style=flat&amp;color=209bff" alt="Release downloads"></a>
+  <a href="https://github.com/masterhej/pixel-gallery-redirect/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/masterhej/pixel-gallery-redirect/ci.yml?branch=main&amp;style=flat&amp;label=build" alt="Build status"></a>
+  <a href="https://github.com/masterhej/pixel-gallery-redirect/releases/latest"><img src="https://img.shields.io/github/v/release/masterhej/pixel-gallery-redirect?style=flat&amp;color=20d99a" alt="Latest release"></a>
+  <a href="https://github.com/masterhej/pixel-gallery-redirect/releases"><img src="https://img.shields.io/github/downloads/masterhej/pixel-gallery-redirect/total?style=flat&amp;color=209bff" alt="Release downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-ISC-6366f1?style=flat" alt="ISC license"></a>
   <a href="#compatibility"><img src="https://img.shields.io/badge/Android-10%2B-34a853?style=flat" alt="Requires Android 10 or later"></a>
 </p>
@@ -22,21 +22,21 @@
   <a href="#f-droid-updates">F-Droid updates</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#build-from-source">Build</a> ·
-  <a href="https://github.com/Alex9001/pixel-gallery-redirect/issues">Issues</a>
+  <a href="https://github.com/masterhej/pixel-gallery-redirect/issues">Issues</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Alex9001/pixel-gallery-redirect/releases/latest/download/pixel-gallery-redirect.apk"><img src="https://img.shields.io/badge/Download-APK-1f6feb?style=flat" height="20" alt="Download APK"></a>
+  <a href="https://github.com/masterhej/pixel-gallery-redirect/releases/latest/download/pixel-gallery-redirect.apk"><img src="https://img.shields.io/badge/Download-APK-1f6feb?style=flat" height="20" alt="Download APK"></a>
   <a href="#f-droid-updates"><img src="https://img.shields.io/badge/Add%20to-F--Droid-1f6feb?style=flat" height="20" alt="Add to F-Droid"></a>
-  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.google.android.apps.photos%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FAlex9001%2Fpixel-gallery-redirect%22%2C%22author%22%3A%22Alex9001%22%2C%22name%22%3A%22Pixel%20Gallery%20Redirect%22%7D"><img src="https://img.shields.io/badge/Add%20to-Obtainium-1f6feb?style=flat" height="20" alt="Add to Obtainium"></a>
-  <a href="https://deepwiki.com/Alex9001/pixel-gallery-redirect"><img src="https://deepwiki.com/badge.svg" height="20" alt="Ask DeepWiki"></a>
+  <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22com.google.android.apps.photos%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmasterhej%2Fpixel-gallery-redirect%22%2C%22author%22%3A%22masterhej%22%2C%22name%22%3A%22Pixel%20Gallery%20Redirect%22%7D"><img src="https://img.shields.io/badge/Add%20to-Obtainium-1f6feb?style=flat" height="20" alt="Add to Obtainium"></a>
+  <a href="https://deepwiki.com/masterhej/pixel-gallery-redirect"><img src="https://deepwiki.com/badge.svg" height="20" alt="Ask DeepWiki"></a>
 </p>
 
 ---
 
 Track official GitHub releases with Obtainium using the button above. Review and
 confirm the app configuration in Obtainium. You can also paste
-`https://github.com/Alex9001/pixel-gallery-redirect` into its Add App screen.
+`https://github.com/masterhej/pixel-gallery-redirect` into its Add App screen.
 
 ## Put the thumbnail back to work
 
@@ -74,7 +74,7 @@ that receives that request and sends it to the gallery you choose.
 to install the app and receive future updates through your F-Droid client.
 You can also download the APK directly:
 
-1. Download **[pixel-gallery-redirect.apk](https://github.com/Alex9001/pixel-gallery-redirect/releases/latest/download/pixel-gallery-redirect.apk)** from the latest release.
+1. Download **[pixel-gallery-redirect.apk](https://github.com/masterhej/pixel-gallery-redirect/releases/latest/download/pixel-gallery-redirect.apk)** from the latest release.
 2. Open the APK on your phone and allow installation from your browser or file manager if prompted.
 3. Install or enable a gallery, such as **GrapheneOS Gallery**, **Aves**, or **Fossify Gallery**.
 4. Open **Pixel Camera**, tap its photo thumbnail, and select an app in **Choose your gallery**.
@@ -125,6 +125,11 @@ sha256sum -c SHA256SUMS
 
 ## F-Droid updates
 
+**Getting a 404 for `entry.jar`?** The repository moved to `cyberfracture.github.io`.
+In your F-Droid client's repository settings, remove the old **CYBER FRACTURE**
+entry and add the new address below. The signing fingerprint hasn't changed.
+Keep Pixel Gallery Redirect installed.
+
 Add the **CYBER FRACTURE** repository once to get Pixel Gallery Redirect updates
 through your F-Droid client, without checking GitHub for each release. The same
 repository will also carry future CYBER FRACTURE Android apps.
@@ -135,10 +140,10 @@ repository will also carry future CYBER FRACTURE Android apps.
 4. Enable periodic update checks and update notifications in your client. If your client and Android setup support automatic installation, enable that too; otherwise, approve updates when prompted.
 
 ```text
-https://alex9001.github.io/cyber-fracture-fdroid/fdroid/repo
+https://cyberfracture.github.io/cyber-fracture-fdroid/fdroid/repo
 ```
 
-The [repository setup page](https://alex9001.github.io/cyber-fracture-fdroid/)
+The [repository setup page](https://cyberfracture.github.io/cyber-fracture-fdroid/)
 also has a copy button that includes the fingerprint. Refresh your repositories
 after adding it to load the **CYBER FRACTURE** display name.
 
@@ -258,7 +263,7 @@ Requires Linux, Python 3.9+, and a JDK (21+ recommended). The build uses the
 official Android SDK directly; there is no Gradle or Android Studio requirement.
 
 ```sh
-git clone https://github.com/Alex9001/pixel-gallery-redirect.git
+git clone https://github.com/masterhej/pixel-gallery-redirect.git
 cd pixel-gallery-redirect
 python3 setup-sdk.py
 python3 build.py
