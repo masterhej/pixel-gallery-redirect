@@ -16,7 +16,8 @@ with tempfile.TemporaryDirectory(prefix='gallery-reproducible-') as temporary:
         checkout.mkdir(parents=True)
         for name in ('build.py', 'AndroidManifest.xml'):
             shutil.copyfile(root / name, checkout / name)
-        shutil.copytree(root / 'src', checkout / 'src')
+        for name in ('src', 'res'):
+            shutil.copytree(root / name, checkout / name)
         (checkout / 'images').mkdir()
         shutil.copyfile(root / 'images/pixel-gallery-redirect-icon.png',
                         checkout / 'images/pixel-gallery-redirect-icon.png')

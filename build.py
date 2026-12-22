@@ -29,7 +29,7 @@ else:
     JAVA = Path(java_binary).resolve().parent.parent
 BUILD = ROOT / 'build'
 KEYS = ROOT / '.signing'
-for folder in (BUILD / 'classes', BUILD / 'dex', BUILD / 'res/mipmap-xxxhdpi'):
+for folder in (BUILD / 'classes', BUILD / 'dex', BUILD / 'res', BUILD / 'generated'):
     if folder.exists():
         shutil.rmtree(folder)
     folder.mkdir(parents=True, exist_ok=True)
@@ -51,13 +51,17 @@ if not args.unsigned and not keystore.exists():
         '-alias', 'redirect', '-dname', 'CN=Pixel Gallery Redirect Local Build',
         '-keyalg', 'RSA', '-keysize', '3072', '-validity', '10000')
     keystore.chmod(0o600)
+shutil.copytree(ROOT / 'res', BUILD / 'res', dirs_exist_ok=True)
+(BUILD / 'res/mipmap-xxxhdpi').mkdir()
 shutil.copyfile(ROOT / 'images/pixel-gallery-redirect-icon.png',
                 BUILD / 'res/mipmap-xxxhdpi/ic_launcher.png')
 run(TOOLS / 'aapt2', 'compile', '--dir', BUILD / 'res', '-o', BUILD / 'compiled-res.zip')
 run(TOOLS / 'aapt2', 'link', '-I', ANDROID, '--manifest', ROOT / 'AndroidManifest.xml',
+    '--java', BUILD / 'generated',
     '-o', BUILD / 'resources.apk', BUILD / 'compiled-res.zip')
 run(JAVA / 'bin/javac', '--release', '8', '-encoding', 'UTF-8', '-classpath', ANDROID,
-    '-d', BUILD / 'classes', *sorted((ROOT / 'src').rglob('*.java')))
+    '-d', BUILD / 'classes', *sorted((BUILD / 'generated').rglob('*.java')),
+    *sorted((ROOT / 'src').rglob('*.java')))
 run(TOOLS / 'd8', '--release', '--min-api', '29', '--lib', ANDROID,
     '--output', BUILD / 'dex', *sorted((BUILD / 'classes').rglob('*.class')))
 with zipfile.ZipFile(BUILD / 'resources.apk') as source, \

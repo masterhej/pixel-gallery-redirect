@@ -1,6 +1,6 @@
 # Release preparation
 
-v1.1.0 uses version code 3. Keep the package/activity identity, supplied artwork,
+v1.2.0 uses version code 4. Keep the package/activity identity, supplied artwork,
 ISC attribution, and the existing official signing key. The previous official
 certificate SHA-256 is:
 
@@ -15,18 +15,18 @@ certificate SHA-256 is:
    It also checks the unsigned APK payload against the signed APK and stages
    `UNSIGNED-SHA256SUMS` and `BUILD-INFO.json` for independent rebuild comparisons.
    It stages the APK, SHA256SUMS, SIGNING-CERTIFICATE.txt, and release notes under
-   `build/release/v1.1.0/`. It does not publish or create a Git tag.
+   `build/release/v1.2.0/`. It does not publish or create a Git tag.
 3. Commit and push the reviewed source. Use that exact commit for the release:
 
    ```sh
-   gh release create v1.1.0 --draft --target "$(git rev-parse HEAD)" \
-     --title 'v1.1.0 — Remember your gallery' \
-     --notes-file build/release/v1.1.0/RELEASE-NOTES.md \
-     build/release/v1.1.0/pixel-gallery-redirect.apk \
-     build/release/v1.1.0/SHA256SUMS \
-     build/release/v1.1.0/SIGNING-CERTIFICATE.txt \
-     build/release/v1.1.0/UNSIGNED-SHA256SUMS \
-     build/release/v1.1.0/BUILD-INFO.json
+   gh release create v1.2.0 --draft --target "$(git rev-parse HEAD)" \
+     --title 'v1.2.0 — Separate photo and video apps' \
+     --notes-file build/release/v1.2.0/RELEASE-NOTES.md \
+     build/release/v1.2.0/pixel-gallery-redirect.apk \
+     build/release/v1.2.0/SHA256SUMS \
+     build/release/v1.2.0/SIGNING-CERTIFICATE.txt \
+     build/release/v1.2.0/UNSIGNED-SHA256SUMS \
+     build/release/v1.2.0/BUILD-INFO.json
    ```
 
 4. Review the draft, source commit, validation limitations, and attached assets

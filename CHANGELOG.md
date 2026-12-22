@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 — 2026-12-21
+
+- Choose a different app or **Ask every time** for photos and videos. Both
+  choices start with your v1.1.0 preference.
+- Test each selected app with one file you pick through Android.
+- Distinguish Fossify Gallery and System Gallery. Show the package name when
+  other apps share a label.
+- Follow Android’s light and dark themes.
+- Keep the signing certificate, permission-free manifest and Android 10 minimum.
+  Version code 4.
+
 ## 1.1.0 — prepared 2026-09-08
 
 - Remember a preferred installed media viewer in the current Android profile.

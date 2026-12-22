@@ -59,7 +59,7 @@ that receives that request and sends it to the gallery you choose.
 - **No network permission.** No analytics, cloud connection, ads, or background service.
 - **No broad photo-library permission.** Passes the selected content URI with temporary read access.
 - **Photos and videos.** Preserves the media type when forwarding to your chosen app.
-- **Remember your gallery.** Choose an installed media viewer once; open the app icon to change it.
+- **Separate photo and video apps.** Pick a viewer or **Ask every time** for each media type.
 - **A simple fallback.** Opens the chosen app’s main screen when there is no supported media link or Android rejects the direct launch. If that also fails, the picker lets you choose another app.
 - **Unlock first.** Requires unlocking before opening the full gallery.
 - **Small and inspectable.** One Java activity, Android platform APIs, and zero third-party runtime libraries.
@@ -67,7 +67,7 @@ that receives that request and sends it to the gallery you choose.
 ## Install
 
 <p align="center">
-  <img src="images/interface-screenshot.png" width="360" alt="Choose your gallery picker showing Ask every time and installed photo and video viewers">
+  <img src="images/interface-screenshot.png" width="360" alt="Pixel Gallery Redirect settings with Fossify Gallery for photos and System Gallery for videos">
 </p>
 
 **Want automatic update checks?** Add the [CYBER FRACTURE F-Droid repository](#f-droid-updates)
@@ -77,28 +77,32 @@ You can also download the APK directly:
 1. Download **[pixel-gallery-redirect.apk](https://github.com/masterhej/pixel-gallery-redirect/releases/latest/download/pixel-gallery-redirect.apk)** from the latest release.
 2. Open the APK on your phone and allow installation from your browser or file manager if prompted.
 3. Install or enable a gallery, such as **GrapheneOS Gallery**, **Aves**, or **Fossify Gallery**.
-4. Open **Pixel Camera**, tap its photo thumbnail, and select an app in **Choose your gallery**.
+4. Open **Pixel Gallery Redirect** and choose an app under **Photos** and **Videos**. Use the same app for both or choose a different video player.
+5. Open **Pixel Camera** and tap the thumbnail. The selected app opens the preview.
 
-Future previews open your saved gallery directly. Alternatively, select **Ask every time**
-from the app icon’s picker to choose a viewer for each camera preview. Those
-one-time selections do not replace Ask every time. Choose a gallery from the app
-icon to return to a fixed preference.
+### Test or change your choices
 
-Open the **Pixel Gallery Redirect**
-app icon whenever you want to change it: selecting an app confirms the choice and
-closes the picker. From Camera, selecting an app immediately opens the pending media.
-Cancel returns to the caller without changing your previous choice.
+Open the redirect’s app icon to see both choices in Android’s light or dark
+theme. Tap **Change app** to select a different viewer. The list shows apps
+that advertise support for that media type. Fossify Gallery and the built-in
+System Gallery have distinct names. Other apps with identical names show their
+package names too.
 
-The picker shows installed, enabled apps that advertise photo or video viewing,
-with icons, supported media categories, and the current choice marked. Compatible
-editors and other viewers may appear too. Each package appears once. Advertised
-support does not guarantee every format will open.
+With an app selected, tap **Test photo** or **Test video** and choose one file
+in Android’s file picker. The redirect passes just that item with temporary
+read access. Your viewer may ask for its own permissions. Complete any setup
+there and use Back to return to settings. Cancelling the file picker leaves
+your choices unchanged.
 
-New installations and upgrades from **v1.0.0** ask you to choose on the next camera
-preview; GrapheneOS Gallery is never selected silently. The choice (including Ask every time) is private to
-this app in the current Android user profile and does not change Android’s global
-defaults. Media requests are held only for the activity lifecycle, never saved in
-preferences.
+Select **Ask every time** for either media type to choose a viewer for each
+preview. Camera selections in this mode apply once. To save a fixed preference
+again, choose an app in the redirect’s settings.
+
+Upgrading from **v1.1.0** carries your existing app or Ask preference over to
+both media types. On a fresh install or an upgrade from **v1.0.0**, Camera
+asks on the first preview of each unconfigured type and remembers your choice.
+Settings apply only to the current Android profile. Media URIs are never
+saved in preferences.
 
 This app uses the package ID Pixel Camera expects: `com.google.android.apps.photos`.
 **It cannot be installed alongside Google Photos or another shim using that ID.**
@@ -180,7 +184,7 @@ used sensors. See [GrapheneOS's Sensors permission documentation](https://graphe
 Your chosen gallery and your update client have their own permissions, managed
 separately from the redirect.
 
-The gallery preference is stored in private app storage. Media URIs are not saved
+Each gallery preference is stored in private app storage. Media URIs are not saved
 there. CI checks both the source manifest and packaged APK for declared permissions.
 
 ## How it works
@@ -188,7 +192,7 @@ there. CI checks both the source manifest and packaged APK for declared permissi
 ```mermaid
 flowchart LR
     A[Pixel Camera thumbnail] --> B[Pixel Gallery Redirect]
-    B --> C{Gallery selected?}
+    B --> C{App saved for this media type?}
     C -->|No| P[Choose your gallery]
     P --> D{Usable photo or video URI?}
     C -->|Yes| D
@@ -241,10 +245,10 @@ This is an independent project, not affiliated with Google or GrapheneOS.
 |---|---|
 | Android refuses to install | Check for Google Photos or another app using the same package ID. A differently signed build also requires uninstalling the previous redirect first. |
 | “Google Photos Required” still appears | Install the redirect in the same Android user profile as Pixel Camera, then close and reopen Camera. |
-| Gallery does not open | Open the redirect’s app icon and choose an installed, enabled gallery. If the saved app was removed or disabled, Camera shows the picker again. |
+| Gallery does not open | Try **Test photo** or **Test video** first. Open the viewer directly to finish setup. If Fossify returns to Camera, check Fossify’s own Photos and videos permission. |
 | No apps in the picker | Install or enable an app that supports viewing photos or videos in this Android user profile. |
 | The gallery opens its main screen | The supplied media is missing, unsupported, or its launch was rejected. Finish any first-run setup in the gallery and try again. |
-| Asked to choose after upgrading | This is expected once when upgrading from v1.0.0. |
+| Asked to choose after upgrading | Upgrades from v1.0.0 prompt once for each media type. A missing viewer also triggers the picker. |
 | A viewer is listed that is not a gallery | It advertises compatible viewing intents; choose the gallery you prefer. |
 | A just-taken photo does not open | Wait for Pixel Camera to finish processing, then tap the thumbnail again. |
 | Asked to unlock | Unlock the device before opening the gallery. |

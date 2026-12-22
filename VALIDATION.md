@@ -1,4 +1,40 @@
-# Validation — 2026-09-08
+# Validation
+
+## v1.2.0 (version code 4) — 2026-12-21
+
+- **Pixel 9a, GrapheneOS, API 37.** Installed over v1.1.0. Settings followed
+  the phone’s dark theme, with System Gallery selected for both photos and
+  videos. Pixel Camera 11.3.038.1025013078.20 opened a synthetic JPEG in
+  GalleryActivity and an MP4 in MovieActivity (GrapheneOS Gallery 1.1.40030)
+  from its actual thumbnail. Read grants matched each test item. Back
+  returned to Camera in both cases. Removed the test files and fixture.
+- **Android 10, API 29 emulator.** Installed over v1.1.0 with a saved gallery.
+  Checked light mode, separate Fossify Gallery and System Gallery rows, and
+  independent app selection. Used Android’s document picker to test a JPEG
+  in Fossify Gallery 1.14.3 and an MP4 in System Gallery. Both opened the
+  chosen file and returned to settings with Back.
+- **Instrumentation.** The final build passed 172 assertions on the phone and
+  149 on the emulator. Counts depend on installed viewers. Coverage includes
+  inherited fixed and Ask preferences, independent first-use and one-time
+  choices, cancellation and recreation, both theme palettes, test file type
+  checks, URI grants, missing apps and rejected launches.
+- **Artifacts.** Verified v3 signing with the existing certificate, ZIP alignment,
+  no declared permissions, unchanged launcher artwork and identical signed and
+  unsigned payloads. Independent builds matched across paths, timestamps and
+  timezones. See the release’s BUILD-INFO.json for exact tool versions.
+
+The thumbnail checks used fully saved files. In-progress captures, unusual
+formats and device-specific viewer permissions can affect results. Android
+can accept a launch even if the viewer then refuses to display the item.
+
+Signed APK SHA-256:
+`0afa9dc1bf9e282821977e9503fc5bdd5fe1d4d5727e40c2aadf79172d6a7beb`
+
+Unsigned APK SHA-256:
+`158127eaaad4cf3c051d33c05d97c0b357fc215bacffbd3b7445c636f98e4a7e`
+
+## Earlier checks — 2026-09-08
+
 
 ## Initial private build (version code 1)
 

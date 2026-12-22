@@ -1,0 +1,20 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settings" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fitsSystemWindows="true" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingVertical="28dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Pixel Gallery Redirect" android:textColor="@color/primary"
+            android:fontFamily="sans-serif-medium" android:textSize="27sp" android:accessibilityHeading="true"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:layout_marginBottom="24dp"
+            android:text="Choose which apps open your Pixel Camera previews."
+            android:textColor="@color/secondary" android:textSize="16sp"/>
+        <include android:id="@+id/photos" layout="@layout/viewer"/>
+        <include android:id="@+id/videos" layout="@layout/viewer"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginHorizontal="4dp" android:layout_marginTop="4dp"
+            android:text="To test an app, pick one photo or video. Only that item is shared with the app."
+            android:textColor="@color/secondary" android:textSize="14sp"/>
+    </LinearLayout>
+</ScrollView>

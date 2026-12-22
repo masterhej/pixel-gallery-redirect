@@ -18,13 +18,13 @@ for required in (ROOT / '.signing/redirect.jks', ROOT / '.signing/password', APK
         raise SystemExit('Missing retained signing key or built APK; do not generate a replacement release key.')
 ns = '{http://schemas.android.com/apk/res/android}'
 manifest = ET.parse(ROOT / 'AndroidManifest.xml').getroot()
-assert manifest.get(ns + 'versionName') == '1.1.0' and manifest.get(ns + 'versionCode') == '3'
+assert manifest.get(ns + 'versionName') == '1.2.0' and manifest.get(ns + 'versionCode') == '4'
 assert not manifest.findall('uses-permission')
 certs = subprocess.check_output([str(TOOLS / 'apksigner'), 'verify', '--verbose', '--print-certs', str(APK)], text=True)
 assert 'Signer #1 certificate SHA-256 digest: ' + CERT in certs, 'Release certificate changed'
 subprocess.run([str(TOOLS / 'zipalign'), '-c', '4', str(APK)], check=True)
 badging = subprocess.check_output([str(TOOLS / 'aapt2'), 'dump', 'badging', str(APK)], text=True)
-assert "versionCode='3'" in badging and "versionName='1.1.0'" in badging
+assert "versionCode='4'" in badging and "versionName='1.2.0'" in badging
 assert "package: name='com.google.android.apps.photos'" in badging
 assert "minSdkVersion:'29'" in badging
 permissions = subprocess.check_output([str(TOOLS / 'aapt2'), 'dump', 'permissions', str(APK)], text=True)
@@ -34,7 +34,7 @@ with zipfile.ZipFile(APK) as apk:
     # aapt2 recompresses PNGs; compare packaged artwork with the v1.0.0 release.
     assert hashlib.sha256(apk.read(icon)).hexdigest() == 'fd85b6f37484b66fcc166e16b14c01b8330b0268a3cc222840faa8d6f7092249', 'Packaged artwork changed'
     assert hashlib.sha256((ROOT / 'images/pixel-gallery-redirect-icon.png').read_bytes()).hexdigest() == 'd02c73e33eaec46226937624350b2260d3dde29e13d5d2336d5282b351265d02', 'Source artwork changed'
-folder = ROOT / 'build/release/v1.1.0'
+folder = ROOT / 'build/release/v1.2.0'
 folder.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(APK, folder / APK.name)
 unsigned = ROOT / 'build/pixel-gallery-redirect-unsigned.apk'
@@ -48,20 +48,15 @@ for name in ('BUILD-INFO.json', 'UNSIGNED-SHA256SUMS'):
     shutil.copyfile(ROOT / 'build' / name, folder / name)
 (folder / 'SHA256SUMS').write_text(hashlib.sha256(APK.read_bytes()).hexdigest() + '  ' + APK.name + '\n')
 (folder / 'SIGNING-CERTIFICATE.txt').write_text('Pixel Gallery Redirect — official release signing certificate\n\nSHA-256: ' + CERT + '\n\nVerify with Android SDK build-tools:\n  apksigner verify --print-certs pixel-gallery-redirect.apk\n\nThis is the certificate fingerprint, not the APK file checksum.\nThe private key is retained locally and is not published.\n')
-(folder / 'RELEASE-NOTES.md').write_text('''Choose your preferred gallery once; future Pixel Camera previews open it directly.
+(folder / 'RELEASE-NOTES.md').write_text('''Choose separate apps for Pixel Camera photos and videos. You can also set **Ask every time** for either one.
 
-- Native picker with icons, photo/video categories, and the current choice.
-- Open the redirect app icon to change your gallery or select Ask every time.
-- In Ask every time mode, camera selections apply only to the current preview.
-- New installations and upgrades from v1.0.0 ask on the next camera preview.
-- Compatible installed viewers include GrapheneOS Gallery, Aves, and Fossify.
-- Separate photo/video activity resolution; fallback to the chosen app’s main screen, then the picker if unavailable.
-- Choice stays in the current Android profile and does not change global defaults.
-- Android 10+, no declared permissions or third-party runtime dependencies.
-- Same signing key, supplied artwork, package/activity identity, and ISC attribution.
+- Open **Pixel Gallery Redirect** to see or change both choices. Your v1.1.0 preference carries over to both.
+- Tap **Test photo** or **Test video** and pick one file in Android to try the selected viewer. The redirect grants temporary read access to that item. Each viewer handles its own permission prompts.
+- The picker distinguishes Fossify Gallery from System Gallery and shows package names for other duplicate labels.
+- Settings and the picker follow Android’s light or dark theme.
 
-Install the attached APK as an in-place update. Complete any first-run setup required by your chosen gallery.
+Install the APK over your previous official version. Android 10 or later is required. This update uses the same signing certificate and adds no permissions or runtime dependencies.
 
-See VALIDATION.md in the release source for completed checks and remaining device scenarios. Download SHA256SUMS beside the APK and run `sha256sum -c SHA256SUMS`. SIGNING-CERTIFICATE.txt identifies the retained official certificate.
+Verify the signed APK with `sha256sum -c SHA256SUMS`. `UNSIGNED-SHA256SUMS` and `BUILD-INFO.json` are for independent rebuilds. See [validation](https://github.com/masterhej/pixel-gallery-redirect/blob/v1.2.0/VALIDATION.md) for device checks and limitations.
 ''')
 print('Verified release assets:', folder)
