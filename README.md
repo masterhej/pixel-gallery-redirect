@@ -134,10 +134,6 @@ In your F-Droid client's repository settings, remove the old **CYBER FRACTURE**
 entry and add the new address below. The signing fingerprint hasn't changed.
 Keep Pixel Gallery Redirect installed.
 
-> Migration in progress: the new host serves the existing signed index, but the
-> signed canonical address still needs to be regenerated with the retained key.
-> If the client cannot refresh, use the official GitHub release until this is complete.
-
 Add the **CYBER FRACTURE** repository once to get Pixel Gallery Redirect updates
 through your F-Droid client, without checking GitHub for each release. The same
 repository will also carry future CYBER FRACTURE Android apps.
@@ -151,10 +147,9 @@ repository will also carry future CYBER FRACTURE Android apps.
 https://kuzkicom.github.io/cyber-fracture-fdroid/fdroid/repo
 ```
 
-The [repository setup page](https://kuzkicom.github.io/cyber-fracture-fdroid/)
-may still show the old address or QR code while migration is in progress. Use
-the manual address above and compare the fingerprint below. Refresh your
-repositories after adding it to load the **CYBER FRACTURE** display name.
+You can also scan the QR code on the [repository setup page](https://kuzkicom.github.io/cyber-fracture-fdroid/)
+from your F-Droid client. Compare the fingerprint below before trusting the
+repository, then refresh to load the **CYBER FRACTURE** display name.
 
 Already installed an official APK from GitHub Releases? You can keep it installed:
 the repository distributes APKs signed with the same release key, so future
