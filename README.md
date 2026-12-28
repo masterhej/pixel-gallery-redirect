@@ -152,8 +152,9 @@ https://kuzkicom.github.io/cyber-fracture-fdroid/fdroid/repo
 ```
 
 The [repository setup page](https://kuzkicom.github.io/cyber-fracture-fdroid/)
-also has a copy button that includes the fingerprint. Refresh your repositories
-after adding it to load the **CYBER FRACTURE** display name.
+may still show the old address or QR code while migration is in progress. Use
+the manual address above and compare the fingerprint below. Refresh your
+repositories after adding it to load the **CYBER FRACTURE** display name.
 
 Already installed an official APK from GitHub Releases? You can keep it installed:
 the repository distributes APKs signed with the same release key, so future
