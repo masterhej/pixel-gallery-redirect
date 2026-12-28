@@ -129,10 +129,14 @@ sha256sum -c SHA256SUMS
 
 ## F-Droid updates
 
-**Getting a 404 for `entry.jar`?** The repository moved to `cyberfracture.github.io`.
+**Getting a 404 for `entry.jar`?** The GitHub organization was renamed and the repository moved to `kuzkicom.github.io`.
 In your F-Droid client's repository settings, remove the old **CYBER FRACTURE**
 entry and add the new address below. The signing fingerprint hasn't changed.
 Keep Pixel Gallery Redirect installed.
+
+> Migration in progress: the new host serves the existing signed index, but the
+> signed canonical address still needs to be regenerated with the retained key.
+> If the client cannot refresh, use the official GitHub release until this is complete.
 
 Add the **CYBER FRACTURE** repository once to get Pixel Gallery Redirect updates
 through your F-Droid client, without checking GitHub for each release. The same
@@ -144,10 +148,10 @@ repository will also carry future CYBER FRACTURE Android apps.
 4. Enable periodic update checks and update notifications in your client. If your client and Android setup support automatic installation, enable that too; otherwise, approve updates when prompted.
 
 ```text
-https://cyberfracture.github.io/cyber-fracture-fdroid/fdroid/repo
+https://kuzkicom.github.io/cyber-fracture-fdroid/fdroid/repo
 ```
 
-The [repository setup page](https://cyberfracture.github.io/cyber-fracture-fdroid/)
+The [repository setup page](https://kuzkicom.github.io/cyber-fracture-fdroid/)
 also has a copy button that includes the fingerprint. Refresh your repositories
 after adding it to load the **CYBER FRACTURE** display name.
 
